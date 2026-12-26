@@ -1,0 +1,27 @@
+<div class="sidebar">
+    <h2>SecureLog<span>-AI</span></h2>
+
+    <div class="menu">
+        <p class="{{ 'active' if request.path == '/' else '' }}">
+            <a href="/">Dashboard</a>
+        </p>
+
+        <p class="{{ 'active' if request.path == '/logs' else '' }}">
+            <a href="/logs">Log Analysis</a>
+        </p>
+
+        <p class="{{ 'active' if request.path == '/alerts' else '' }}">
+            <a href="/alerts">Security Alerts</a>
+        </p>
+
+        <p class="{{ 'active' if request.path == '/risk' else '' }}">
+            <a href="/risk">Risk Scoring</a>
+        </p>
+    </div>
+
+    <div class="system">
+        <span class="dot"></span>
+        System Online
+    </div>
+</div>)
+

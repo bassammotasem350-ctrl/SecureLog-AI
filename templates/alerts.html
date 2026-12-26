@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Alerts | SecureLog-AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+
+{% include 'sidebar.html' %}
+
+
+<main>
+    <header>
+        <div>
+            <h1>Security Alerts</h1>
+            <p>Detected suspicious login activities</p>
+        </div>
+    </header>
+
+    {% if alerts %}
+        {% for alert in alerts %}
+        <section class="panel" style="margin-bottom: 20px;">
+            <h2>{{ alert.type }}</h2>
+            <pre>{{ alert.details }}</pre>
+        </section>
+        {% endfor %}
+    {% else %}
+        <section class="panel">
+            <h2>No Security Alerts</h2>
+            <p>No suspicious activities detected.</p>
+        </section>
+    {% endif %}
+
+    <footer>
+        SECURELOG-AI | Security Monitoring System
+    </footer>
+</main>
+
+</body>
+</html>
+
+

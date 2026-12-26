@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Scoring | SecureLog-AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <main>
+        <header>
+            <div>
+                <h1>Risk Scoring</h1>
+                <p>Account Risk Assessment</p>
+            </div>
+        </header>
+
+        <section class="panel">
+            <h2>Account Risk Analysis</h2>
+
+            <div style="overflow-x: auto;">
+                <table style="width:100%; text-align:left; border-spacing: 0 15px;">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Failed Attempts</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for account in accounts %}
+                        <tr>
+                            <td>{{ account.username }}</td>
+                            <td>{{ account.attempts }}</td>
+                            <td>{{ account.score }}/100</td>
+                            <td>{{ account.level }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            SECURELOG-AI | Security Monitoring System
+        </footer>
+    </main>
+
+</body>
+</html>
+

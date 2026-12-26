@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Analysis | SecureLog-AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <main>
+        <header>
+            <div>
+                <h1>Log Analysis</h1>
+                <p>Login Records Monitoring</p>
+            </div>
+        </header>
+
+        <section class="panel">
+            <h2>Login Logs</h2>
+
+            <div style="overflow-x: auto;">
+                <table style="width:100%; text-align:left; border-spacing: 0 12px;">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Username</th>
+                            <th>IP Address</th>
+                            <th>Country</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td>{{ log.timestamp }}</td>
+                            <td>{{ log.username }}</td>
+                            <td>{{ log.ip_address }}</td>
+                            <td>{{ log.country }}</td>
+                            <td>{{ log.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            SECURELOG-AI | Security Monitoring System
+        </footer>
+    </main>
+
+</body>
+</html>
+

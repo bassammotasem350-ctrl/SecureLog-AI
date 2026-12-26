@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureLog-AI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+   {% include 'sidebar.html' %}
+
+<main>
+
+    <header>
+        <div>
+            <h1>Security Dashboard</h1>
+            <p>Login Security Monitoring & Analysis</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+
+    <form action="/run-analysis" method="POST">
+        <button type="submit" class="run-btn">
+            ▶ Run Analysis
+        </button>
+    </form>
+
+    <div class="status">● Monitoring Active</div>
+
+</div>
+    </header>
+    {% if error %}
+        <div class="error">
+            <h3>Analysis Error</h3>
+            <pre>{{ error }}</pre>
+        </div>
+    {% endif %}
+
+    {% if report %}
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Valid Logs</p>
+            <h2>{{ stats.valid_logs }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Invalid Logs</p>
+            <h2>{{ stats.invalid_logs }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Successful Logins</p>
+            <h2>{{ stats.successful }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Failed Logins</p>
+            <h2>{{ stats.failed }}</h2>
+        </div>
+
+    </section>
+
+    <section class="charts">
+
+        <div class="panel">
+            <h2>Login Activity</h2>
+            <canvas id="loginChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h2>Log Validation</h2>
+            <canvas id="validationChart"></canvas>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Security Analysis Report</h2>
+        <pre>{{ report }}</pre>
+    </section>
+
+    {% endif %}
+
+    <footer>
+        SECURELOG-AI | Cybersecurity Monitoring System
+    </footer>
+
+</main>
+
+{% if report %}
+<script>
+    const successful = {{ stats.successful }};
+    const failed = {{ stats.failed }};
+    const valid = {{ stats.valid_logs }};
+    const invalid = {{ stats.invalid_logs }};
+
+    new Chart(document.getElementById("loginChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Successful", "Failed"],
+            datasets: [{
+                data: [successful, failed],
+                backgroundColor: ["#22c55e", "#ef4444"],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: { color: "#e5e7eb" }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("validationChart"), {
+        type: "bar",
+        data: {
+            labels: ["Valid Logs", "Invalid Logs"],
+            datasets: [{
+                label: "Number of Logs",
+                data: [valid, invalid],
+                backgroundColor: ["#38bdf8", "#f59e0b"],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: "#e5e7eb", stepSize: 1 },
+                    grid: { color: "#263247" }
+                },
+                x: {
+                    ticks: { color: "#e5e7eb" },
+                    grid: { display: false }
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+</body>
+</html>
+
+
