@@ -1,26 +1,38 @@
 SECURELOG-AI SECURITY REPORT
 ========================================
-Generated At: 2026-12-26 06:37:11
+Generated At: 2026-12-29 23:11:02
 
 --- PARSER SUMMARY ---
-Valid Logs: 8
+Valid Logs: 35
 Invalid Logs: 1
 Line 10 | Reason: time data 'INVALID-DATE' does not match format '%Y-%m-%d %H:%M:%S'
 
 --- LOGIN ANALYSIS ---
-Successful Logins: 2
-Failed Logins: 6
+Successful Logins: 14
+Failed Logins: 21
 
 --- TARGETED ACCOUNTS ---
+sara: 5 failed attempts
 ahmad: 4 failed attempts
-sara: 1 failed attempts
-omar: 1 failed attempts
+layla: 4 failed attempts
+yousef: 3 failed attempts
+omar: 2 failed attempts
+khaled: 2 failed attempts
+nour: 1 failed attempts
 
 --- SECURITY ALERTS ---
 Brute Force | Username: ahmad | IP: 192.0.2.10 | Attempts: 3
+Brute Force | Username: layla | IP: 192.0.2.31 | Attempts: 3
+Brute Force | Username: yousef | IP: 192.0.2.80 | Attempts: 3
+Brute Force | Username: sara | IP: 192.0.2.20 | Attempts: 3
 Password Spraying | IP: 192.0.2.50 | Accounts: ahmad, omar, sara
+Password Spraying | IP: 192.0.2.60 | Accounts: khaled, omar, sara
 
 --- RISK SCORING ---
 ahmad: 80/100 - High
-sara: 20/100 - Low
-omar: 20/100 - Low
+sara: 100/100 - High
+omar: 40/100 - Medium
+nour: 20/100 - Low
+layla: 80/100 - High
+khaled: 40/100 - Medium
+yousef: 60/100 - Medium
